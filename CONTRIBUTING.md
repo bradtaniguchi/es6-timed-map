@@ -58,6 +58,21 @@ to keep tests in "watch" mode pass the flag `watch`:
 npm run test -- --watch
 ```
 
+## Benchmarking large maps
+
+Run `npm run benchmark` for 10,000 entries. To compare sizes, pass an entry
+count between 1 and 100,000, for example `npm run benchmark -- 100000`.
+
+The command builds the library, warms up once, then runs five samples with
+fresh maps. Each line reports the median time in milliseconds for a full batch
+of one operation. Each sample inserts all keys, reads them, refreshes their
+timers with `touch`, then deletes them. This measures the cost of scheduling
+and cancelling real timers. The synchronous batches exclude expiration callbacks.
+
+Compare runs on the same machine with the same Node.js version and entry count.
+Garbage collection and other processes can affect timings, so the benchmark
+runs separately from Jest and has no pass/fail speed threshold.
+
 ## Building code
 
 To build the code use the command:

@@ -14,6 +14,8 @@
     "lint": "eslint ./src ./tests",
     "test": "jest",
     "test:coverage": "jest --coverage && make-coverage-badge",
+    "prebenchmark": "npm run build",
+    "benchmark": "node benchmark.js",
     "build": "tsc",
     "build:docs": "npx typedoc --options typedoc.json",
     "serve:docs": "npx http-server ./docs",
